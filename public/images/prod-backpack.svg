@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#E8ECEF"/>
+  <circle cx="200" cy="200" r="142" fill="#FFFFFF" opacity="0.28"/>
+  <rect x="132" y="120" width="136" height="178" rx="28" fill="#1E2428"/>
+     <rect x="148" y="150" width="104" height="118" rx="16" fill="#2D363C"/>
+     <path d="M172 120 v-14 a28 28 0 0 1 56 0 v14" fill="none" stroke="#1E2428" stroke-width="10"/>
+     <rect x="156" y="194" width="88" height="5" rx="2" fill="#16593F"/>
+     <rect x="162" y="222" width="76" height="32" rx="8" fill="#111315"/>
+  <text x="26" y="34" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#111315" opacity="0.85">CARRY</text>
+  <text x="26" y="374" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#111315" opacity="0.5">NOMAD 24L</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#EBEDF0"/>
+  <circle cx="200" cy="200" r="142" fill="#FFFFFF" opacity="0.28"/>
+  <rect x="66" y="148" width="268" height="122" rx="14" fill="#1F2937"/>
+     <rect x="80" y="162" width="240" height="94" rx="8" fill="#F5F4F0"/>
+     <g fill="#D6D3CD">
+       <rect x="90" y="172" width="20" height="18" rx="3"/><rect x="115" y="172" width="20" height="18" rx="3"/>
+       <rect x="140" y="172" width="20" height="18" rx="3"/><rect x="165" y="172" width="20" height="18" rx="3"/>
+       <rect x="190" y="172" width="20" height="18" rx="3"/><rect x="215" y="172" width="20" height="18" rx="3"/>
+       <rect x="240" y="172" width="20" height="18" rx="3"/><rect x="265" y="172" width="20" height="18" rx="3"/>
+       <rect x="290" y="172" width="20" height="18" rx="3" fill="#16593F"/>
+       <rect x="90" y="198" width="32" height="18" rx="3"/><rect x="128" y="198" width="20" height="18" rx="3"/>
+       <rect x="154" y="198" width="20" height="18" rx="3"/><rect x="180" y="198" width="20" height="18" rx="3"/>
+       <rect x="206" y="198" width="20" height="18" rx="3"/><rect x="232" y="198" width="20" height="18" rx="3"/>
+       <rect x="258" y="198" width="20" height="18" rx="3"/><rect x="284" y="198" width="26" height="18" rx="3"/>
+       <rect x="90" y="224" width="44" height="18" rx="3"/><rect x="140" y="224" width="118" height="18" rx="3" fill="#16593F"/>
+       <rect x="264" y="224" width="46" height="18" rx="3"/>
+     </g>
+  <text x="26" y="34" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#1F2937" opacity="0.85">WORKSPACE</text>
+  <text x="26" y="374" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#111315" opacity="0.5">KANSO 75%</text>
+</svg>

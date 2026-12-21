@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#F2EBE4"/>
+  <circle cx="200" cy="200" r="142" fill="#FFFFFF" opacity="0.28"/>
+  <rect x="104" y="132" width="192" height="150" rx="16" fill="#7C4D2B"/>
+     <rect x="118" y="146" width="164" height="122" rx="10" fill="none" stroke="#E0C3A8" stroke-width="2" stroke-dasharray="6 4"/>
+     <rect x="184" y="196" width="32" height="22" rx="4" fill="#E0C3A8"/>
+  <text x="26" y="34" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#7C4D2B" opacity="0.85">CARRY</text>
+  <text x="26" y="374" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#111315" opacity="0.5">ATELIER FOLIO</text>
+</svg>

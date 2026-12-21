@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#EAECEF"/>
+  <circle cx="200" cy="200" r="142" fill="#FFFFFF" opacity="0.28"/>
+  <rect x="178" y="84" width="44" height="62" rx="6" fill="#6B4F35"/>
+     <rect x="178" y="264" width="44" height="62" rx="6" fill="#6B4F35"/>
+     <circle cx="200" cy="205" r="68" fill="#D1D5DB" stroke="#111315" stroke-width="6"/>
+     <circle cx="200" cy="205" r="56" fill="#FAF9F6"/>
+     <line x1="200" y1="205" x2="200" y2="164" stroke="#111315" stroke-width="4" stroke-linecap="round"/>
+     <line x1="200" y1="205" x2="232" y2="218" stroke="#16593F" stroke-width="3" stroke-linecap="round"/>
+     <circle cx="200" cy="205" r="4" fill="#111315"/>
+  <text x="26" y="34" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#111315" opacity="0.85">TIMEPIECES</text>
+  <text x="26" y="374" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#111315" opacity="0.5">MERIDIAN AUTO</text>
+</svg>

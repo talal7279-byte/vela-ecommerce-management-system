@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#E9EFEA"/>
+  <circle cx="200" cy="200" r="142" fill="#FFFFFF" opacity="0.28"/>
+  <circle cx="200" cy="186" r="72" fill="none" stroke="#111315" stroke-width="15"/>
+     <rect x="118" y="182" width="38" height="72" rx="18" fill="#16593F"/>
+     <rect x="244" y="182" width="38" height="72" rx="18" fill="#16593F"/>
+     <rect x="114" y="190" width="12" height="56" rx="6" fill="#111315"/>
+     <rect x="274" y="190" width="12" height="56" rx="6" fill="#111315"/>
+  <text x="26" y="34" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#16593F" opacity="0.85">AUDIO</text>
+  <text x="26" y="374" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#111315" opacity="0.5">SONORA ANC</text>
+</svg>
