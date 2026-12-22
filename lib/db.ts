@@ -19,7 +19,7 @@ function createPool(): Pool {
   }
 
   return mysql.createPool({
-    host: process.env.DB_HOST || process.env.MYSQLHOST || "127.0.0.1",
+    host: process.env.DB_HOST || process.env.MYSQLHOST || "127.0.0.1",allowPublicKeyRetrieval: true,
     port: Number(process.env.DB_PORT || process.env.MYSQLPORT || 3306),
     user: process.env.DB_USER || process.env.MYSQLUSER || "root",
     password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD || "",
