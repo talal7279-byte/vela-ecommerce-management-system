@@ -15,6 +15,7 @@
     "db:verify": "tsx database/verify.ts"
   },
   "dependencies": {
+    "@countrystatecity/countries": "^3.0.2",
     "bcryptjs": "^2.4.3",
     "jose": "^5.9.6",
     "lucide-react": "^0.469.0",

@@ -121,6 +121,7 @@ export interface Warehouse {
   WAREHOUSE_ID: number;
   WH_NAME: string;
   WH_CITY: string;
+  WH_COUNTRY: string;
   WH_PHONE: string | null;
   WH_CAPACITY: number;
   WH_MANAGER: string | null;

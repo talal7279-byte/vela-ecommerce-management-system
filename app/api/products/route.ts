@@ -12,17 +12,32 @@ export async function GET(req: NextRequest) {
     const isAdminReq = sp.get("includeAll") === "1" && session?.role === "admin";
 
     const sortParam = sp.get("sort") || "newest";
-    const validSort = ["newest", "price_asc", "price_desc", "bestselling", "rating", "name"].includes(
-      sortParam
-    )
-      ? (sortParam as "newest" | "price_asc" | "price_desc" | "bestselling" | "rating" | "name")
+    const validSort = [
+      "newest",
+      "price_asc",
+      "price_desc",
+      "bestselling",
+      "rating",
+      "name",
+    ].includes(sortParam)
+      ? (sortParam as
+          | "newest"
+          | "price_asc"
+          | "price_desc"
+          | "bestselling"
+          | "rating"
+          | "name")
       : "newest";
 
     const result = await listProducts({
       search: sp.get("q") || undefined,
       category: sp.get("category") || undefined,
-      minPrice: sp.get("minPrice") ? Number(sp.get("minPrice")) : undefined,
-      maxPrice: sp.get("maxPrice") ? Number(sp.get("maxPrice")) : undefined,
+      minPrice: sp.get("minPrice")
+        ? Number(sp.get("minPrice"))
+        : undefined,
+      maxPrice: sp.get("maxPrice")
+        ? Number(sp.get("maxPrice"))
+        : undefined,
       inStockOnly: sp.get("inStock") === "1",
       featuredOnly: sp.get("featured") === "1",
       status: sp.get("status") || undefined,
@@ -54,11 +69,14 @@ export async function POST(req: Request) {
         data.PROD_PRICE,
         data.PROD_STATUS,
         data.PROD_FEATURED ? 1 : 0,
-        data.CATEGORY_ID,
+        data.CAT_ID,
       ]
     );
 
-    return NextResponse.json({ PRODUCT_ID: res.insertId, message: "Product created." }, { status: 201 });
+    return NextResponse.json(
+      { PRODUCT_ID: res.insertId, message: "Product created." },
+      { status: 201 }
+    );
   } catch (err) {
     return handleApiError(err);
   }

@@ -22,7 +22,7 @@ export async function POST(req: Request) {
 
     if (preferred === 1) {
       await executeSql(`UPDATE PRODUCT_SUPPLIER SET PS_PREFERRED = 0 WHERE PRODUCT_ID = ?`, [
-        data.PRODUCT_ID,
+        data.PROD_ID,
       ]);
     }
 
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
          PS_LEAD_DAYS = VALUES(PS_LEAD_DAYS),
          PS_MIN_ORDER = VALUES(PS_MIN_ORDER),
          PS_PREFERRED = VALUES(PS_PREFERRED)`,
-      [data.PRODUCT_ID, data.SUPPLIER_ID, data.PS_COST, data.PS_LEAD_DAYS, data.PS_MIN_ORDER, preferred]
+      [ data.PROD_ID, data.SUP_ID, data.PS_COST, data.PS_LEAD_DAYS, data.PS_MIN_ORDER, preferred]
     );
     return NextResponse.json({ ok: true, message: "Supplier link saved." });
   } catch (err) {

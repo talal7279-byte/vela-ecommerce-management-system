@@ -129,11 +129,15 @@ export async function getCartSummary(
 }
 
 export async function addItemToCart(
+  
   customerId: number,
   productId: number,
   qty: number,
   notes?: string | null
 ): Promise<CartSummary> {
+    if (!Number.isInteger(qty) || qty < 1 || qty > 99) {
+    throw new AppError("Quantity must be a whole number between 1 and 99.", 400);
+  }
   const product = await queryOne<{
     PRODUCT_ID: number;
     PROD_PRICE: number;

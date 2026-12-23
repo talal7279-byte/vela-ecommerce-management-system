@@ -17,13 +17,29 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     await requireAdmin();
+
     const data = carrierSchema.parse(await req.json());
+
     const res = await executeSql(
-      `INSERT INTO CARRIER (CAR_NAME, CAR_SERVICE, CAR_PHONE, CAR_TRACK_URL, CAR_RATE)
+      `INSERT INTO CARRIER
+       (CAR_NAME, CAR_SERVICE, CAR_PHONE, CAR_TRACK_URL, CAR_RATE)
        VALUES (?, ?, ?, ?, ?)`,
-      [data.CAR_NAME, data.CAR_SERVICE, data.CAR_PHONE || null, data.CAR_TRACK_URL || null, data.CAR_RATE]
+      [
+        data.CAR_NAME,
+        data.CAR_SERVICE,
+        data.CAR_PHONE || null,
+        data.CAR_TRACKING_URL || null,
+        data.CAR_RATE,
+      ]
     );
-    return NextResponse.json({ CARRIER_ID: res.insertId, message: "Carrier created." }, { status: 201 });
+
+    return NextResponse.json(
+      {
+        CARRIER_ID: res.insertId,
+        message: "Carrier created.",
+      },
+      { status: 201 }
+    );
   } catch (err) {
     return handleApiError(err);
   }

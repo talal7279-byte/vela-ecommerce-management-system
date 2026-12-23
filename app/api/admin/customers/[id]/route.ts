@@ -49,7 +49,7 @@ export async function PUT(
         data.CUST_LNAME,
         data.CUST_PHONE || null,
         data.CUST_ROLE,
-        data.CUST_IS_ACTIVE === false || data.CUST_IS_ACTIVE === 0 ? 0 : 1,
+        data.CUST_ACTIVE === false || data.CUST_ACTIVE === 0 ? 0 : 1,
         Number(id),
       ]
     );
