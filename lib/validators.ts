@@ -14,7 +14,7 @@ import {
    REUSABLE VALIDATION
 ------------------------------------------------------- */
 
-// Allows an optional +, spaces and hyphens, with 7–15 digits.
+// Phone: optional +, spaces and hyphens, 7–15 digits.
 const phoneSchema = z
   .string()
   .trim()
@@ -23,7 +23,45 @@ const phoneSchema = z
     "Enter a valid phone number containing 7 to 15 digits."
   );
 
-// Allows prices with a maximum of 2 decimal places.
+// Personal names: letters only, with spaces, hyphens and apostrophes.
+const personNameSchema = (field: string, maxLength = 80) =>
+  z
+    .string()
+    .trim()
+    .min(1, `${field} is required.`)
+    .max(maxLength, `${field} cannot exceed ${maxLength} characters.`)
+    .regex(
+      /^(?=.*\p{L})[\p{L}\p{M}\s'’\-]+$/u,
+      `${field} must contain letters only. Numbers and special characters are not allowed.`
+    );
+
+// Product/business names: must contain at least one letter.
+const descriptiveNameSchema = (
+  field: string,
+  minLength = 2,
+  maxLength = 150
+) =>
+  z
+    .string()
+    .trim()
+    .min(minLength, `${field} must contain at least ${minLength} characters.`)
+    .max(maxLength, `${field} cannot exceed ${maxLength} characters.`)
+    .regex(
+      /^(?=.*\p{L})[\p{L}\p{M}0-9\s&.,'’()\/_+\-]+$/u,
+      `${field} must contain at least one letter and may include numbers and common punctuation.`
+    );
+
+// Strong password rules for registration and password reset.
+const newPasswordSchema = z
+  .string()
+  .min(8, "Password must contain at least 8 characters.")
+  .max(128, "Password cannot exceed 128 characters.")
+  .regex(/[a-z]/, "Password must contain at least one lowercase letter.")
+  .regex(/[A-Z]/, "Password must contain at least one uppercase letter.")
+  .regex(/[0-9]/, "Password must contain at least one number.")
+  .regex(/[^A-Za-z0-9]/, "Password must contain at least one special character.");
+
+// Price: maximum 2 decimal places.
 const priceSchema = z.coerce
   .number()
   .finite("Enter a valid price.")
@@ -33,7 +71,7 @@ const priceSchema = z.coerce
     "Price can have a maximum of 2 decimal places."
   );
 
-// Allows an empty image field, a relative path, or a valid URL.
+// Image URL or relative path.
 const imageUrlSchema = z
   .string()
   .trim()
@@ -48,7 +86,7 @@ const imageUrlSchema = z
   .optional()
   .nullable();
 
-// Allows an empty URL or a valid URL.
+// Optional URL.
 const optionalUrlSchema = z
   .string()
   .trim()
@@ -62,19 +100,19 @@ const optionalUrlSchema = z
 ------------------------------------------------------- */
 
 export const registerSchema = z.object({
-  fname: z.string().trim().min(1, "First name is required.").max(80),
-  lname: z.string().trim().min(1, "Last name is required.").max(80),
+  fname: personNameSchema("First name"),
+  lname: personNameSchema("Last name"),
+
   email: z
     .string()
     .trim()
     .email("Enter a valid email address.")
-    .max(180)
+    .max(180, "Email cannot exceed 180 characters.")
     .toLowerCase(),
+
   phone: phoneSchema.optional().or(z.literal("")),
-  password: z
-    .string()
-    .min(8, "Password must contain at least 8 characters.")
-    .max(128, "Password cannot exceed 128 characters."),
+
+  password: newPasswordSchema,
 });
 
 export const loginSchema = z.object({
@@ -82,13 +120,19 @@ export const loginSchema = z.object({
     .string()
     .trim()
     .email("Enter a valid email address.")
+    .max(180, "Email cannot exceed 180 characters.")
     .toLowerCase(),
-  password: z.string().min(1, "Password is required."),
+
+  // Do not enforce new-password complexity during login.
+  password: z
+    .string()
+    .min(1, "Password is required.")
+    .max(128, "Password is too long."),
 });
 
 export const profileUpdateSchema = z.object({
-  fname: z.string().trim().min(1, "First name is required.").max(80),
-  lname: z.string().trim().min(1, "Last name is required.").max(80),
+  fname: personNameSchema("First name"),
+  lname: personNameSchema("Last name"),
   phone: phoneSchema.optional().or(z.literal("")),
 });
 
@@ -103,10 +147,7 @@ export const forgotPasswordSchema = z.object({
 
 export const resetPasswordSchema = z.object({
   token: z.string().trim().min(1, "Reset token is required."),
-  password: z
-    .string()
-    .min(8, "Password must contain at least 8 characters.")
-    .max(128, "Password cannot exceed 128 characters."),
+  password: newPasswordSchema,
 });
 
 /* -------------------------------------------------------
@@ -114,11 +155,7 @@ export const resetPasswordSchema = z.object({
 ------------------------------------------------------- */
 
 export const categorySchema = z.object({
-  CAT_NAME: z
-    .string()
-    .trim()
-    .min(1, "Category name is required.")
-    .max(100),
+  CAT_NAME: descriptiveNameSchema("Category name", 2, 100),
 
   CAT_DESC: z.string().trim().max(1000).optional().nullable(),
 
@@ -143,11 +180,7 @@ export const categorySchema = z.object({
 ------------------------------------------------------- */
 
 export const productSchema = z.object({
-  PROD_NAME: z
-    .string()
-    .trim()
-    .min(2, "Product name must contain at least 2 characters.")
-    .max(180),
+  PROD_NAME: descriptiveNameSchema("Product name", 2, 180),
 
   PROD_SKU: z
     .string()
@@ -232,7 +265,7 @@ export const addressSchema = z.object({
     .min(4, "Street address must contain at least 4 characters.")
     .max(255)
     .regex(
-      /^[a-zA-Z0-9\s,./#-]+$/,
+      /^(?=.*[a-zA-Z0-9])[a-zA-Z0-9\s,./#-]+$/,
       "Street address can contain only letters, numbers, spaces, and , . / # -"
     ),
 
@@ -242,7 +275,7 @@ export const addressSchema = z.object({
     .min(2, "City is required.")
     .max(100)
     .regex(
-      /^[a-zA-Z\s'-]+$/,
+      /^[\p{L}\p{M}\s'’\-]+$/u,
       "City can contain only letters, spaces, hyphens and apostrophes."
     ),
 
@@ -252,7 +285,7 @@ export const addressSchema = z.object({
     .min(2, "State / Province is required.")
     .max(100)
     .regex(
-      /^[a-zA-Z\s'-]+$/,
+      /^[\p{L}\p{M}\s'’\-]+$/u,
       "State / Province can contain only letters, spaces, hyphens and apostrophes."
     ),
 
@@ -262,7 +295,7 @@ export const addressSchema = z.object({
     .min(2, "Postal code is required.")
     .max(30)
     .regex(
-      /^[a-zA-Z0-9\s-]+$/,
+      /^(?=.*[\p{L}0-9])[\p{L}\p{M}0-9\s-]+$/u,
       "Postal code can contain only letters, numbers, spaces and hyphens."
     ),
 
@@ -306,11 +339,7 @@ export const reviewCreateSchema = z.object({
     .min(1, "Minimum rating is 1.")
     .max(5, "Maximum rating is 5."),
 
-  title: z
-    .string()
-    .trim()
-    .min(2, "Review title must contain at least 2 characters.")
-    .max(160),
+  title: descriptiveNameSchema("Review title", 2, 160),
 
   body: z.string().trim().max(2000).optional().nullable(),
 });
@@ -325,22 +354,8 @@ export const reviewModerateSchema = z.object({
    WAREHOUSES
 ------------------------------------------------------- */
 
-
-
-/* -------------------------------------------------------
-   WAREHOUSES
-------------------------------------------------------- */
-
 export const warehouseSchema = z.object({
-  WH_NAME: z
-    .string()
-    .trim()
-    .min(2, "Warehouse name is required.")
-    .max(120)
-    .regex(
-      /^(?=.*\p{L})[\p{L}\p{M}0-9\s-]+$/u,
-      "Warehouse name must contain at least one letter and can include numbers, spaces and hyphens."
-    ),
+  WH_NAME: descriptiveNameSchema("Warehouse name", 2, 120),
 
   WH_CITY: z
     .string()
@@ -359,16 +374,10 @@ export const warehouseSchema = z.object({
     .int("Capacity must be a whole number.")
     .min(0, "Capacity cannot be negative."),
 
-  WH_MANAGER: z
-    .string()
-    .trim()
-    .max(120)
-    .regex(
-      /^[\p{L}\p{M}\s'-]*$/u,
-      "Manager name can contain only letters, spaces, hyphens and apostrophes."
-    )
+  WH_MANAGER: personNameSchema("Manager name", 120)
     .optional()
-    .nullable(),
+    .nullable()
+    .or(z.literal("")),
 
   WH_COUNTRY: z
     .string()
@@ -411,13 +420,12 @@ export const inventoryUpsertSchema = z.object({
 ------------------------------------------------------- */
 
 export const supplierSchema = z.object({
-  SUP_NAME: z
-    .string()
-    .trim()
-    .min(2, "Supplier name must contain at least 2 characters.")
-    .max(150),
+  SUP_NAME: descriptiveNameSchema("Supplier name", 2, 150),
 
-  SUP_CONTACT: z.string().trim().max(120).optional().nullable(),
+  SUP_CONTACT: personNameSchema("Contact name", 120)
+    .optional()
+    .nullable()
+    .or(z.literal("")),
 
   SUP_EMAIL: z
     .string()
@@ -442,6 +450,7 @@ export const supplierSchema = z.object({
     .nullable()
     .or(z.literal("")),
 });
+
 /* -------------------------------------------------------
    PRODUCT SUPPLIERS
 ------------------------------------------------------- */
@@ -476,17 +485,9 @@ export const productSupplierSchema = z.object({
 ------------------------------------------------------- */
 
 export const carrierSchema = z.object({
-  CAR_NAME: z
-    .string()
-    .trim()
-    .min(2, "Carrier name must contain at least 2 characters.")
-    .max(120),
+  CAR_NAME: descriptiveNameSchema("Carrier name", 2, 120),
 
-  CAR_SERVICE: z
-    .string()
-    .trim()
-    .min(2, "Service name must contain at least 2 characters.")
-    .max(100),
+  CAR_SERVICE: descriptiveNameSchema("Service name", 2, 100),
 
   CAR_PHONE: phoneSchema.optional().nullable().or(z.literal("")),
 
@@ -609,17 +610,9 @@ export const couponSchema = z
 ------------------------------------------------------- */
 
 export const customerAdminUpdateSchema = z.object({
-  CUST_FNAME: z
-    .string()
-    .trim()
-    .min(1, "First name is required.")
-    .max(80),
+  CUST_FNAME: personNameSchema("First name"),
 
-  CUST_LNAME: z
-    .string()
-    .trim()
-    .min(1, "Last name is required.")
-    .max(80),
+  CUST_LNAME: personNameSchema("Last name"),
 
   CUST_PHONE: phoneSchema.optional().nullable().or(z.literal("")),
 
